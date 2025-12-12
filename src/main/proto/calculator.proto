@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package com.netease.gdc;
+
+option java_package = "com.netease.gdc.proto";
+option java_outer_classname = "CalculatorProto";
+option java_generic_services = true;  // 生成Service接口
+
+// 计算器服务
+service CalculatorService {
+    // 加法
+    rpc Add (AddRequest) returns (AddResponse);
+    // 减法
+    rpc Subtract (SubtractRequest) returns (SubtractResponse);
+    // 乘法
+    rpc Multiply (MultiplyRequest) returns (MultiplyResponse);
+    // 除法
+    rpc Divide (DivideRequest) returns (DivideResponse);
+}
+
+// 加法请求
+message AddRequest {
+    double num1 = 1;
+    double num2 = 2;
+}
+
+// 加法响应
+message AddResponse {
+    double result = 1;
+}
+
+// 减法请求
+message SubtractRequest {
+    double num1 = 1;
+    double num2 = 2;
+}
+
+// 减法响应
+message SubtractResponse {
+    double result = 1;
+}
+
+// 乘法请求
+message MultiplyRequest {
+    double num1 = 1;
+    double num2 = 2;
+}
+
+// 乘法响应
+message MultiplyResponse {
+    double result = 1;
+}
+
+// 除法请求
+message DivideRequest {
+    double num1 = 1;
+    double num2 = 2;
+}
+
+// 除法响应
+message DivideResponse {
+    double result = 1;
+    string error = 2;  // 错误信息（如除零）
+}
+
